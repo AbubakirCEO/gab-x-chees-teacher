@@ -1,181 +1,229 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07101f">
-  <meta name="description" content="GAB-X CHEES TEACHER — professional shaxmat ta'lim platformasi">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="GAB-X CHEES TEACHER — shaxmat o‘rganish, o‘ynash va tahlil qilish platformasi.">
   <title>GAB-X CHEES TEACHER</title>
+  
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzRmYzhmMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIzNjhiNyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iOTIiIGhlaWdodD0iOTIiIHJ4PSIyMiIgZmlsbD0iIzBkMWQzMSIgc3Ryb2tlPSIjMjg1NzdlIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTI4IDI0aDMwYzEyIDAgMTkgNyAxOSAxNyAwIDctNCAxMi0xMCAxNSA4IDMgMTIgOSAxMiAxNyAwIDEyLTkgMTktMjIgMTlIMjhWMjR6bTE2IDE0djEzaDEyYzQgMCA2LTIgNi03IDAtNC0yLTYtNi02SDQ0em0wIDI2djE0aDEzYzUgMCA3LTIgNy03cy0yLTctNy03SDQ0eiIgZmlsbD0idXJsKCNnKSIvPgo8cGF0aCBkPSJNMjAgNzdoOU03MSAxOWg5IiBzdHJva2U9IiM2M2Q5ZWMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" type="image/svg+xml">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1a2b;--panel2:#102139;--line:#1d3552;--text:#eaf2fb;--muted:#8da3bc;--blue:#3b9cff;--cyan:#52d4e8;--gold:#d8b36a;--light:#e8edf2;--dark:#52677d;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#153052 0,transparent 45%),var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;min-height:100vh}button,select,textarea{font:inherit}button{cursor:pointer}.app-shell{max-width:1440px;margin:auto;padding:0 28px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}.brand-logo{width:42px;height:42px}.brand span{display:grid;gap:2px}.brand strong{font:700 20px 'Space Grotesk';letter-spacing:2px}.brand small{font-size:10px;letter-spacing:2.5px;color:var(--muted)}.top-actions{display:flex;gap:10px;align-items:center}.connection,.level-pill{font-size:10px;letter-spacing:1.4px;color:var(--cyan);border:1px solid #24516c;padding:8px 11px;border-radius:30px}.icon-button,.secondary-button,.primary-button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--text);background:#12243a;font-weight:600}.icon-button{font-size:12px}.main-nav{display:flex;gap:6px;padding:18px 0 26px}.nav-item{background:transparent;border:0;color:var(--muted);padding:10px 16px;border-radius:9px;font-weight:600}.nav-item.active{background:#153252;color:#fff;box-shadow:inset 0 0 0 1px #24527b}.view{display:none}.view.active{display:block}.page-heading{display:flex;align-items:center;justify-content:space-between;margin:5px 0 25px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:2px;margin:0 0 8px}.page-heading h1{font:700 clamp(27px,4vw,38px) 'Space Grotesk';margin:0 0 7px}.muted,.small-note{color:var(--muted);line-height:1.6}.muted{margin:0}.level-pill{color:#c7d7e8}.level-pill span{color:var(--cyan);margin-left:7px}.game-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,rgba(16,33,55,.97),rgba(10,23,39,.97));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 14px 35px #0002}.board-panel{padding:20px 24px}.player-row{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto 14px}.bottom-player{margin:14px auto 0}.player-avatar{width:38px;height:38px;border-radius:11px;background:#163b60;border:1px solid #2b6493;display:grid;place-items:center;font-size:11px;font-weight:700;color:#a9d7ff}.user-avatar{background:#314056;border-color:#53677f;color:#fff}.player-meta{display:grid;gap:3px;flex:1}.player-meta strong{font-size:13px}.player-meta small{font-size:11px;color:var(--muted)}.timer{font:600 18px 'Space Grotesk';font-variant-numeric:tabular-nums}.board-wrap{max-width:640px;margin:auto}.board-row{display:grid;grid-template-columns:18px minmax(0,1fr) 18px;gap:5px}.chess-board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;overflow:hidden;border:4px solid #263c54;border-radius:4px;box-shadow:0 10px 28px #0005}.square{position:relative;display:grid;place-items:center;aspect-ratio:1;border:0;padding:0;min-width:0}.square.light{background:#dce4eb}.square.dark{background:#617d98}.square.selected{box-shadow:inset 0 0 0 4px #39b8ff}.square.last-move{background:#b5c77d}.square.legal:after{content:"";width:23%;height:23%;border-radius:50%;background:#183d5a66;position:absolute}.square.capture:after{content:"";position:absolute;inset:5%;border:4px solid #2479b4;border-radius:50%}.piece{font-family:"DejaVu Sans",serif;font-size:clamp(25px,5.2vw,56px);line-height:1;z-index:1;user-select:none}.piece.white{color:#fff;text-shadow:0 1px 2px #24364a,1px 2px 2px #24364a}.piece.black{color:#152333;text-shadow:0 1px 1px #d7e3ed}.coordinates{display:flex;color:var(--muted);font:10px 'Space Grotesk';justify-content:space-around}.files-top,.files-bottom{margin-left:23px;margin-right:23px;padding:4px 0}.ranks-left,.ranks-right{flex-direction:column;align-items:center;padding:3px 0}.board-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}.primary-button{background:linear-gradient(110deg,#1264a6,#167da0);border-color:#2684b9;color:white}.primary-button:hover{filter:brightness(1.12)}.secondary-button:hover,.icon-button:hover{border-color:#3c79a8;background:#18324e}.side-column{display:grid;gap:15px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.panel h2{font:600 16px 'Space Grotesk';margin:0 0 15px}.panel-title h2{margin:0}.status-dot{width:7px;height:7px;background:#43d6a1;border-radius:50%;box-shadow:0 0 12px #43d6a1}.field-label{display:block;color:#a9bbce;font-size:11px;font-weight:700;margin:15px 0 7px}.field-label:first-of-type{margin-top:18px}select,textarea{width:100%;background:#081626;border:1px solid #28415d;border-radius:9px;color:var(--text);padding:11px 12px;outline:none}select:focus,textarea:focus{border-color:var(--blue)}.full-width{width:100%;margin-top:17px}.small-note{font-size:11px;margin:12px 0 0}.move-history{max-height:240px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.move-pair{display:contents}.move-number{color:#718ba5;font-size:11px;padding:8px 3px}.move-cell{font-size:12px;padding:8px 5px;border-radius:6px;background:#12243a}.empty-state{grid-column:1/-1;color:var(--muted);font-size:12px}.status-panel p{font-size:13px;color:#c5d4e4;min-height:20px}.captured-row,.info-line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #1a3049;padding:10px 0;font-size:11px;color:var(--muted)}.captured-row strong,.info-line strong{color:#d9e6f3;font-weight:600}.academy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lesson-card{padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#10243b,#0b192a);min-height:190px}.lesson-number{color:var(--cyan);font:700 12px 'Space Grotesk';letter-spacing:1px}.lesson-card h3{font:600 16px 'Space Grotesk';margin:17px 0 8px}.lesson-card p{color:var(--muted);font-size:12px;line-height:1.6;min-height:55px}.text-button{background:none;border:0;color:#62baff;padding:6px 0;font-size:12px;font-weight:700}.text-button:hover{color:#a5dcff}.lesson-content{margin-top:16px;min-height:160px}.lesson-content h2{margin-top:5px}.analysis-grid,.secret-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.analysis-grid .panel,.secret-grid .panel{min-width:0}.analysis-grid textarea{margin-bottom:10px}.divider{height:1px;background:var(--line);margin:20px 0}.fen-output{font:12px/1.7 monospace;color:#b9cde0;overflow-wrap:anywhere;background:#081626;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:10px}.secret-grid textarea{margin-bottom:12px}.info-line:first-of-type{margin-top:10px}footer{display:flex;justify-content:space-between;padding:28px 0 20px;margin-top:35px;border-top:1px solid var(--line);font-size:9px;letter-spacing:1.5px;color:#617b96}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#183653;border:1px solid #3674a2;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.game-layout{grid-template-columns:1fr}.side-column{grid-template-columns:repeat(2,minmax(0,1fr))}.status-panel{grid-column:1/-1}.academy-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.app-shell{padding:0 13px}.topbar{height:68px}.brand-logo{width:35px;height:35px}.brand strong{font-size:17px}.brand small{font-size:8px}.connection{display:none}.icon-button{padding:8px;font-size:10px}.main-nav{overflow-x:auto;padding:13px 0 18px}.nav-item{white-space:nowrap;padding:9px 12px;font-size:12px}.page-heading{align-items:flex-start}.level-pill{display:none}.board-panel{padding:15px 10px}.board-row{grid-template-columns:13px minmax(0,1fr) 13px;gap:3px}.files-top,.files-bottom{margin-left:16px;margin-right:16px}.piece{font-size:clamp(23px,9vw,44px)}.coordinates{font-size:8px}.board-actions{gap:6px}.board-actions button{font-size:10px;padding:9px}.side-column{grid-template-columns:1fr}.status-panel{grid-column:auto}.academy-grid{grid-template-columns:1fr}.lesson-card{min-height:unset}.analysis-grid,.secret-grid{grid-template-columns:1fr}.page-heading h1{font-size:28px}footer{font-size:8px;gap:10px}.panel{padding:16px}}
 
-  <link rel="icon" href="assets/logo.svg">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
+</style>
 </head>
-
 <body>
-
-<header class="topbar">
-  <a class="brand" href="#">
-    <img src="assets/logo.svg" alt="GAB-X">
-    <span>GAB-X <b>CHEES TEACHER</b></span>
-  </a>
-
-  <div class="top-actions">
-    <span id="engineStatus">ENGINE: NOT CONNECTED</span>
-  </div>
-</header>
-
-<main class="shell">
-
-  <section class="hero">
-    <div>
-      <p class="eyebrow">GAB-X GLOBAL CORPORATION</p>
-      <h1>Shaxmatni tushuning.<br><span>Ustalik bilan o‘ynang.</span></h1>
-      <p>O‘yin, sun'iy intellekt, tahlil va akademiya.</p>
-    </div>
-    <div class="hero-mark">G<span>X</span></div>
-  </section>
-
-  <nav class="tabs">
-    <button class="tab active" data-view="play">O‘yin</button>
-    <button class="tab" data-view="academy">Akademiya</button>
-    <button class="tab" data-view="analysis">Tahlil</button>
-    <button class="tab" data-view="secret">Secret Room</button>
-  </nav>
-
-  <section id="view-play" class="view active">
-    <div class="game-layout">
-
-      <div class="board-panel">
-        <div class="board-head">
-          <h2 id="gameTitle">Yangi o‘yin</h2>
-          <span id="turnLabel">OQ NAVBATI</span>
-        </div>
-
-        <div id="board" class="board"></div>
-
-        <div class="board-foot">
-          <span id="fenLabel">Boshlang‘ich pozitsiya</span>
-          <span id="moveCount">0 yurish</span>
-        </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="GAB-X bosh sahifa">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzRmYzhmMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIzNjhiNyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iOTIiIGhlaWdodD0iOTIiIHJ4PSIyMiIgZmlsbD0iIzBkMWQzMSIgc3Ryb2tlPSIjMjg1NzdlIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTI4IDI0aDMwYzEyIDAgMTkgNyAxOSAxNyAwIDctNCAxMi0xMCAxNSA4IDMgMTIgOSAxMiAxNyAwIDEyLTkgMTktMjIgMTlIMjhWMjR6bTE2IDE0djEzaDEyYzQgMCA2LTIgNi03IDAtNC0yLTYtNi02SDQ0em0wIDI2djE0aDEzYzUgMCA3LTIgNy03cy0yLTctNy03SDQ0eiIgZmlsbD0idXJsKCNnKSIvPgo8cGF0aCBkPSJNMjAgNzdoOU03MSAxOWg5IiBzdHJva2U9IiM2M2Q5ZWMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" alt="" class="brand-logo">
+        <span><strong>GAB-X</strong><small>CHEES TEACHER</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="connection" id="connectionStatus">ONLINE</span>
+        
+        <button class="icon-button" id="soundToggle" aria-pressed="false">Ovoz: OFF</button>
       </div>
+    </header>
 
-      <aside class="side-panel">
+    <nav class="main-nav" aria-label="Asosiy navigatsiya">
+      <button class="nav-item active" data-view="play">O‘yin</button>
+      <button class="nav-item" data-view="academy">Akademiya</button>
+      <button class="nav-item" data-view="analysis">Tahlil</button>
+      <button class="nav-item" data-view="secret">Secret Room</button>
+    </nav>
 
-        <div class="panel-block">
-          <h3>O‘yin sozlamalari</h3>
-
-          <label>Rejim
-            <select id="modeSelect">
-              <option value="ai">Stockfish bilan</option>
-              <option value="local">2 kishilik</option>
-              <option value="study">AI namoyishi</option>
-            </select>
-          </label>
-
-          <label>Rang
-            <select id="colorSelect">
-              <option value="w">Oq donalar</option>
-              <option value="b">Qora donalar</option>
-            </select>
-          </label>
-
-          <label>AI darajasi
-            <select id="levelSelect">
-              <option value="5">Boshlang‘ich</option>
-              <option value="10" selected>O‘rta</option>
-              <option value="15">Kuchli</option>
-              <option value="20">Maksimal</option>
-            </select>
-          </label>
-
-          <button id="newGame" class="primary-btn">Yangi o‘yin</button>
-          <button id="undoBtn" class="secondary-btn">Yurishni qaytarish</button>
+    <main>
+      <section class="view active" id="view-play">
+        <div class="page-heading">
+          <div><p class="eyebrow">GAB-X GLOBAL CORPORATION</p><h1>Shaxmat maydoni</h1><p class="muted">O‘ynang, o‘rganing va har bir yurishni tahlil qiling.</p></div>
+          <div class="level-pill">CHESS PLATFORM <span>V1.0</span></div>
         </div>
+        <div class="game-layout">
+          <section class="board-panel panel">
+            <div class="player-row">
+              <div class="player-avatar">AI</div>
+              <div class="player-meta"><strong id="blackName">GAB-X AI</strong><small id="blackCaption">Qora donalar</small></div>
+              <div class="timer" id="blackClock">10:00</div>
+            </div>
+            <div class="board-wrap">
+              <div class="coordinates files-top" id="filesTop"></div>
+              <div class="board-row">
+                <div class="coordinates ranks-left" id="ranksLeft"></div>
+                <div id="chessBoard" class="chess-board" role="grid" aria-label="Shaxmat taxtasi"></div>
+                <div class="coordinates ranks-right" id="ranksRight"></div>
+              </div>
+              <div class="coordinates files-bottom" id="filesBottom"></div>
+            </div>
+            <div class="player-row bottom-player">
+              <div class="player-avatar user-avatar">YOU</div>
+              <div class="player-meta"><strong id="whiteName">Siz</strong><small id="whiteCaption">Oq donalar</small></div>
+              <div class="timer" id="whiteClock">10:00</div>
+            </div>
+            <div class="board-actions">
+              <button class="primary-button" id="newGameBtn">Yangi o‘yin</button>
+              <button class="secondary-button" id="undoBtn">Ortga</button>
+              <button class="secondary-button" id="flipBtn">Taxtani aylantirish</button>
+              <button class="secondary-button" id="hintBtn">Maslahat</button>
+            </div>
+          </section>
 
-        <div class="panel-block">
-          <h3>Yurishlar</h3>
-          <div id="moveList">Hali yurish yo‘q.</div>
+          <aside class="side-column">
+            <section class="panel setup-panel">
+              <div class="panel-title"><h2>O‘yin sozlamalari</h2><span class="status-dot"></span></div>
+              <label class="field-label" for="modeSelect">O‘yin rejimi</label>
+              <select id="modeSelect"><option value="ai">AI ga qarshi</option><option value="local">2 kishilik — bitta qurilma</option></select>
+              <label class="field-label" for="difficultySelect">AI darajasi</label>
+              <select id="difficultySelect"><option value="1">Boshlang‘ich</option><option value="2" selected>O‘rta</option><option value="3">Kuchli</option></select>
+              <label class="field-label" for="timeSelect">Vaqt nazorati</label>
+              <select id="timeSelect"><option value="0">Cheksiz</option><option value="3">3 daqiqa</option><option value="5">5 daqiqa</option><option value="10" selected>10 daqiqa</option><option value="15">15 daqiqa</option></select>
+              <button class="primary-button full-width" id="startBtn">O‘yinni boshlash</button>
+              <p class="small-note" id="engineNote">AI brauzer ichidagi qidiruv algoritmi bilan ishlaydi. Stockfish WASM hozircha ulanmagan.</p>
+            </section>
+            <section class="panel">
+              <div class="panel-title"><h2>Yurishlar tarixi</h2><button class="text-button" id="copyPgnBtn">PGN nusxalash</button></div>
+              <div id="moveHistory" class="move-history"><p class="empty-state">Hali yurishlar yo‘q.</p></div>
+            </section>
+            <section class="panel status-panel">
+              <h2>O‘yin holati</h2>
+              <p id="gameStatus" aria-live="polite">O‘yin boshlashga tayyor.</p>
+              <div class="captured-row"><span>Oq olgan:</span><strong id="whiteCaptured">—</strong></div>
+              <div class="captured-row"><span>Qora olgan:</span><strong id="blackCaptured">—</strong></div>
+            </section>
+          </aside>
         </div>
+      </section>
 
-        <div class="panel-block">
-          <h3>Shaxmat o‘qituvchisi</h3>
-          <p id="coachText">Donani tanlang va yurish katagini bosing.</p>
-          <button id="hintBtn" class="secondary-btn">Eng yaxshi yurish</button>
+      <section class="view" id="view-academy">
+        <div class="page-heading"><div><p class="eyebrow">BILIM MARKAZI</p><h1>Shaxmat akademiyasi</h1><p class="muted">Asoslardan strategiyagacha bosqichma-bosqich o‘rganing.</p></div></div>
+        <div class="academy-grid">
+          <article class="lesson-card"><span class="lesson-number">01</span><h3>Donalar va yurishlar</h3><p>Shaxmat donalarining vazifasi, yurish qoidalari va taxtadagi joylashuvi.</p><button class="text-button lesson-open" data-lesson="0">Darsni ochish</button></article>
+          <article class="lesson-card"><span class="lesson-number">02</span><h3>Shax va mot</h3><p>Qirolni himoya qilish, shaxdan chiqish va mot holatini tushunish.</p><button class="text-button lesson-open" data-lesson="1">Darsni ochish</button></article>
+          <article class="lesson-card"><span class="lesson-number">03</span><h3>Rokirovka va maxsus qoidalar</h3><p>Rokirovka, en passant va piyodani boshqa donaga aylantirish.</p><button class="text-button lesson-open" data-lesson="2">Darsni ochish</button></article>
+          <article class="lesson-card"><span class="lesson-number">04</span><h3>Debyut tamoyillari</h3><p>Markazni egallash, donalarni rivojlantirish va qirol xavfsizligi.</p><button class="text-button lesson-open" data-lesson="3">Darsni ochish</button></article>
+          <article class="lesson-card"><span class="lesson-number">05</span><h3>Taktik usullar</h3><p>Vilka, bog‘lash, ochilgan hujum va ikki tomonlama zarba.</p><button class="text-button lesson-open" data-lesson="4">Darsni ochish</button></article>
+          <article class="lesson-card"><span class="lesson-number">06</span><h3>Endshpil</h3><p>Qirol faolligi, piyoda o‘tqazish va yutuqli yakunlarni o‘ynash.</p><button class="text-button lesson-open" data-lesson="5">Darsni ochish</button></article>
         </div>
+        <article class="panel lesson-content" id="lessonContent"><p class="eyebrow">DARS TANLANG</p><h2>Bilimingizni rivojlantiring</h2><p class="muted">Darslardan birini tanlang. Har bir mavzu qisqa izoh va amaliy tavsiyalar bilan beriladi.</p></article>
+      </section>
 
-      </aside>
-    </div>
-  </section>
+      <section class="view" id="view-analysis">
+        <div class="page-heading"><div><p class="eyebrow">POZITSIYA LABORATORIYASI</p><h1>Partiya tahlili</h1><p class="muted">FEN yoki PGN orqali pozitsiyani yuklang va yurishlarni ko‘rib chiqing.</p></div></div>
+        <div class="analysis-grid">
+          <section class="panel"><h2>Partiyani import qilish</h2><label class="field-label" for="pgnInput">PGN matni</label><textarea id="pgnInput" rows="7" placeholder='[Event "Casual"]&#10;1. e4 e5 2. Nf3 Nc6'></textarea><button class="primary-button" id="loadPgnBtn">PGN yuklash</button><div class="divider"></div><label class="field-label" for="fenInput">FEN pozitsiyasi</label><textarea id="fenInput" rows="3" placeholder="FEN qatorini shu yerga kiriting"></textarea><button class="secondary-button" id="loadFenBtn">FEN yuklash</button><p class="small-note" id="analysisMessage"></p></section>
+          <section class="panel"><h2>Joriy pozitsiya</h2><div class="fen-output" id="currentFen">Boshlang‘ich pozitsiya</div><button class="secondary-button" id="copyFenBtn">FEN nusxalash</button><div class="divider"></div><h3>Tezkor tahlil</h3><p class="muted" id="positionSummary">O‘yin boshlang‘ich pozitsiyada.</p><button class="primary-button" id="evaluateBtn">Pozitsiyani baholash</button></section>
+        </div>
+      </section>
 
-  <section id="view-academy" class="view">
-    <h2>Shaxmat akademiyasi</h2>
-    <div class="module-grid">
-      <article class="module">
-        <h3>Debyut</h3>
-        <p>O‘yinning boshlanish strategiyalari.</p>
-        <button data-lesson="debut">Darsni boshlash</button>
-      </article>
+      <section class="view" id="view-secret">
+        <div class="page-heading"><div><p class="eyebrow">RESTRICTED WORKSPACE</p><h1>Secret Room</h1><p class="muted">Shaxsiy tahlil va boshqaruv vositalari.</p></div></div>
+        <div class="secret-grid">
+          <section class="panel"><h2>Shaxsiy qaydlar</h2><textarea id="privateNotes" rows="8" placeholder="Debyut rejalari, xatolar va mashg‘ulot qaydlarini yozing..."></textarea><button class="primary-button" id="saveNotesBtn">Qaydlarni saqlash</button><p class="small-note" id="notesStatus">Qaydlar ushbu qurilmaning brauzerida saqlanadi.</p></section>
+          <section class="panel"><h2>Platforma ma’lumoti</h2><div class="info-line"><span>Loyiha</span><strong>GAB-X CHEES TEACHER</strong></div><div class="info-line"><span>Tashkilot</span><strong>GAB-X GLOBAL CORPORATION</strong></div><div class="info-line"><span>Versiya</span><strong>1.0.0</strong></div><div class="info-line"><span>Saqlash</span><strong>Local browser storage</strong></div><p class="small-note">Bu bo‘lim hozircha lokal qaydlar uchun. Haqiqiy CEO/admin autentifikatsiyasi server va xavfsiz kirish tizimi bilan alohida qo‘shiladi.</p></section>
+        </div>
+      </section>
+    </main>
+    <footer><span>GAB-X GLOBAL CORPORATION</span><span>CHEES TEACHER · 2026</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module">
+import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 
-      <article class="module">
-        <h3>Taktika</h3>
-        <p>Vilka, bog‘lash va hujum.</p>
-        <button data-lesson="tactics">Darsni boshlash</button>
-      </article>
+const $ = (id) => document.getElementById(id);
+const chess = new Chess();
+const files = ["a","b","c","d","e","f","g","h"];
+const glyphs = {wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
+let selected = null, legalTargets = [], flipped = false, mode = "ai", aiLevel = 2, gameStarted = false, lastMove = null, soundOn = false;
+let clocks = {w:600,b:600}, clockInterval = null, clockEnabled = true;
+const lessonData = [
+ ["Donalar va yurishlar","Shoh har tomonga bir katak yuradi. Farzin to‘g‘ri va diagonal yo‘nalishda istalgan masofaga yuradi. Rux faqat to‘g‘ri, fil faqat diagonal yuradi. Ot «G» shaklida yuradi va boshqa donalar ustidan sakray oladi. Piyoda odatda oldinga bir katak yuradi, boshlang‘ich joyidan ikki katak yurishi mumkin va raqib donasini diagonal bo‘ylab oladi.","Har bir donaning yurishini alohida mashq qiling. Avval donalarni yo‘qotmaslikka, keyin hujum va himoyaga e’tibor bering."],
+ ["Shax va mot","Shax — qirolga bevosita hujum. Shaxdan chiqish uchun qirolni xavfsiz katakka yuritish, hujum qilayotgan donani olish yoki hujum yo‘lini to‘sish mumkin. Mot — qirol shaxda bo‘lib, undan qutulishning qonuniy yo‘li qolmagan holat.","Har yurishdan oldin raqibning keyingi tahdidini tekshiring. Qirol xavfsizligi moddiy ustunlikdan ham muhim bo‘lishi mumkin."],
+ ["Rokirovka va maxsus qoidalar","Rokirovka qirol va ruxning maxsus yurishi. Ular avval yurmagan bo‘lishi, oradagi kataklar bo‘sh bo‘lishi va qirol shaxda bo‘lmasligi kerak; qirol hujum ostidagi katakdan o‘tmasligi hamda unda to‘xtamasligi lozim. En passant — ayrim vaziyatlarda piyodaning maxsus olish yurishi. Oxirgi qatorga yetgan piyoda boshqa donaga, ko‘pincha farzinga aylanadi.","Rokirovkani vaqtida bajaring, lekin avval qirol va rux yo‘li xavfsiz ekanini tekshiring."],
+ ["Debyut tamoyillari","Debyutda markaz uchun kurashing, yengil donalarni rivojlantiring va qirolni xavfsiz joyga olib boring. Bir donani qayta-qayta yurish yoki farzinni juda erta o‘yinga chiqarish rivojlanishni sekinlashtiradi.","Dastlabki yurishlarda markaz, rivojlanish va qirol xavfsizligi o‘rtasida muvozanat saqlang."],
+ ["Taktik usullar","Vilka — bitta dona bir vaqtning o‘zida ikki yoki undan ortiq nishonga hujum qiladi. Bog‘lash — dona ortidagi muhim donaga bog‘lanib, erkin yura olmay qoladi. Ochilgan hujumda bir dona yo‘ldan chiqib, orqadagi donaning hujumini ochadi.","Har yurishdan oldin shaxlar, olishlar va tahdidlarni qidiring. Raqibning ham shu imkoniyatlarini tekshiring."],
+ ["Endshpil","Donalar kamayganda qirol faol donaga aylanadi. O‘tuvchi piyodani oldinga surish, raqib qirolini cheklash va piyodalarni qo‘llab-quvvatlash muhim. Qirolni passiv saqlamang.","Endshpilda shoshilmang: qirolni markazga olib chiqing va har bir piyodaning poygaga ta’sirini hisoblang."]
+];
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300)}
+function renderBoard(){
+ const board=$("chessBoard");board.innerHTML="";const ranks=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1];const cols=flipped?[...files].reverse():files;
+ $("filesTop").innerHTML=cols.map(x=>`<span>${x}</span>`).join("");$("filesBottom").innerHTML=cols.map(x=>`<span>${x}</span>`).join("");
+ $("ranksLeft").innerHTML=ranks.map(x=>`<span>${x}</span>`).join("");$("ranksRight").innerHTML=ranks.map(x=>`<span>${x}</span>`).join("");
+ const position=chess.board();
+ ranks.forEach(rank=>cols.forEach(file=>{
+  const square=`${file}${rank}`,piece=position[8-rank][files.indexOf(file)],btn=document.createElement("button");
+  btn.className=`square ${((files.indexOf(file)+(rank-1))%2===0)?"light":"dark"}`;
+  if(selected===square)btn.classList.add("selected");if(lastMove&&(lastMove.from===square||lastMove.to===square))btn.classList.add("last-move");
+  if(legalTargets.includes(square))btn.classList.add(piece?"capture":"legal");
+  btn.setAttribute("role","gridcell");btn.setAttribute("aria-label",`${square}${piece?` ${piece.color==="w"?"oq":"qora"} ${piece.type}`:" bo‘sh"}`);
+  if(piece){const span=document.createElement("span");span.className=`piece ${piece.color==="w"?"white":"black"}`;span.textContent=glyphs[piece.color+piece.type];btn.appendChild(span)}
+  btn.addEventListener("click",()=>onSquare(square));board.appendChild(btn);
+ }));
+ updateInfo();
+}
+function onSquare(square){
+ if(!gameStarted){toast("Avval o‘yinni boshlang.");return}
+ if(mode==="ai"&&chess.turn()==="b")return;
+ const piece=chess.get(square);
+ if(selected&&legalTargets.includes(square)){
+  const move=chess.move({from:selected,to:square,promotion:"q"});if(move){lastMove=move;selected=null;legalTargets=[];playSound();renderBoard();if(finishCheck())return;if(mode==="ai"&&chess.turn()==="b")setTimeout(aiMove,220);return}
+ }
+ if(piece&&piece.color===chess.turn()){selected=square;legalTargets=chess.moves({square,verbose:true}).map(m=>m.to)}else{selected=null;legalTargets=[]}
+ renderBoard();
+}
+function updateInfo(){
+ $("moveHistory").innerHTML="";const history=chess.history();if(!history.length)$("moveHistory").innerHTML='<p class="empty-state">Hali yurishlar yo‘q.</p>';
+ for(let i=0;i<history.length;i+=2){const n=document.createElement("span");n.className="move-number";n.textContent=`${Math.floor(i/2)+1}.`;const w=document.createElement("span");w.className="move-cell";w.textContent=history[i];$("moveHistory").append(n,w);if(history[i+1]){const spacer=document.createElement("span");spacer.className="move-number";spacer.textContent="";const b=document.createElement("span");b.className="move-cell";b.textContent=history[i+1];$("moveHistory").append(spacer,b)}}
+ $("currentFen").textContent=chess.fen();$("whiteCaptured").textContent=capturedBy("w");$("blackCaptured").textContent=capturedBy("b");
+ if(chess.isCheckmate())$("gameStatus").textContent=`Mot! ${chess.turn()==="w"?"Qora":"Oq"} g‘alaba qozondi.`;
+ else if(chess.isDraw())$("gameStatus").textContent="Durang. O‘yin yakunlandi.";
+ else if(chess.isCheck())$("gameStatus").textContent=`${chess.turn()==="w"?"Oq":"Qora"} qiroliga shax!`;
+ else $("gameStatus").textContent=gameStarted?`${chess.turn()==="w"?"Oq":"Qora"} yuradi.`:"O‘yin boshlashga tayyor.";
+ $("blackName").textContent=mode==="ai"?"GAB-X AI":"2-o‘yinchi";$("whiteName").textContent=mode==="ai"?"Siz":"1-o‘yinchi";
+}
+function capturedBy(color){const start={p:8,n:2,b:2,r:2,q:1};const now={p:0,n:0,b:0,r:0,q:0};chess.board().flat().filter(Boolean).forEach(p=>{if(p.color===color)now[p.type]++});const lost=[];for(const t of Object.keys(start))for(let i=now[t];i<start[t];i++)lost.push(glyphs[(color==="w"?"b":"w")+t]);return lost.join(" ")||"—"}
+function finishCheck(){if(chess.isGameOver()){gameStarted=false;stopClock();updateInfo();return true}return false}
+function startClock(){stopClock();if(!clockEnabled)return;clockInterval=setInterval(()=>{const c=chess.turn();clocks[c]=Math.max(0,clocks[c]-1);$("whiteClock").textContent=formatTime(clocks.w);$("blackClock").textContent=formatTime(clocks.b);if(clocks[c]===0){gameStarted=false;stopClock();$("gameStatus").textContent=`Vaqt tugadi. ${c==="w"?"Qora":"Oq"} g‘alaba qozondi.`}},1000)}
+function stopClock(){if(clockInterval)clearInterval(clockInterval);clockInterval=null}
+function formatTime(n){return `${Math.floor(n/60).toString().padStart(2,"0")}:${(n%60).toString().padStart(2,"0")}`}
+function resetGame(){chess.reset();selected=null;legalTargets=[];lastMove=null;gameStarted=true;const mins=Number($("timeSelect").value);clockEnabled=mins>0;clocks={w:mins*60,b:mins*60};$("whiteClock").textContent=clockEnabled?formatTime(clocks.w):"∞";$("blackClock").textContent=clockEnabled?formatTime(clocks.b):"∞";mode=$("modeSelect").value;aiLevel=Number($("difficultySelect").value);flipped=false;startClock();renderBoard();$("gameStatus").textContent="O‘yin boshlandi. Oq yuradi."}
+function evaluate(game){const values={p:100,n:320,b:330,r:500,q:900,k:20000};let score=0;game.board().flat().filter(Boolean).forEach(p=>score+=(p.color==="w"?1:-1)*values[p.type]);return score}
+function aiMove(){
+ if(!gameStarted||chess.turn()!=="b")return;
+ const moves=chess.moves({verbose:true});if(!moves.length)return;
+ const depth=aiLevel===1?1:aiLevel===2?2:3;let best=-Infinity,bestMoves=[];
+ for(const m of moves){chess.move(m);const value=-negamax(chess,depth-1,-Infinity,Infinity,1);chess.undo();if(value>best){best=value;bestMoves=[m]}else if(value===best)bestMoves.push(m)}
+ const chosen=bestMoves[Math.floor(Math.random()*bestMoves.length)]||moves[Math.floor(Math.random()*moves.length)];
+ const made=chess.move({from:chosen.from,to:chosen.to,promotion:"q"});if(made){lastMove=made;renderBoard();finishCheck()}
+}
+function negamax(game,depth,alpha,beta,ply){
+ if(game.isCheckmate())return -100000+ply;if(game.isDraw())return 0;if(depth<=0)return game.turn()==="w"?evaluate(game):-evaluate(game);
+ let best=-Infinity;for(const m of game.moves({verbose:true})){game.move(m);const score=-negamax(game,depth-1,-beta,-alpha,ply+1);game.undo();if(score>best)best=score;if(score>alpha)alpha=score;if(alpha>=beta)break}return best===-Infinity?0:best;
+}
+function hint(){if(!gameStarted){toast("Avval o‘yinni boshlang.");return}const moves=chess.moves({verbose:true});if(!moves.length)return;const m=moves[Math.floor(Math.random()*moves.length)];selected=m.from;legalTargets=[m.to];renderBoard();toast(`Maslahat: ${m.from} dan ${m.to} ga yurish imkoniyati bor.`)}
+function playSound(){if(!soundOn)return;try{const ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=540;g.gain.value=.035;o.start();o.stop(ctx.currentTime+.06);o.onended=()=>ctx.close()}catch{}}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===`view-${name}`));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name))}
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+$("newGameBtn").addEventListener("click",resetGame);$("startBtn").addEventListener("click",resetGame);
+$("undoBtn").addEventListener("click",()=>{if(!chess.history().length)return;chess.undo();if(mode==="ai"&&chess.turn()==="b"&&chess.history().length)chess.undo();selected=null;legalTargets=[];lastMove=null;renderBoard()});
+$("flipBtn").addEventListener("click",()=>{flipped=!flipped;renderBoard()});$("hintBtn").addEventListener("click",hint);
+$("modeSelect").addEventListener("change",()=>{mode=$("modeSelect").value;updateInfo()});
+$("copyPgnBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(chess.pgn());toast("PGN nusxalandi.")}catch{toast("Nusxalash uchun brauzer ruxsati kerak.")}});
+$("copyFenBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(chess.fen());toast("FEN nusxalandi.")}catch{toast("Nusxalash amalga oshmadi.")}});
+$("loadPgnBtn").addEventListener("click",()=>{try{chess.reset();chess.loadPgn($("pgnInput").value);gameStarted=false;stopClock();lastMove=null;renderBoard();$("analysisMessage").textContent="PGN muvaffaqiyatli yuklandi."}catch(e){$("analysisMessage").textContent="PGN xatosi: "+e.message}});
+$("loadFenBtn").addEventListener("click",()=>{try{chess.load($("fenInput").value.trim());gameStarted=false;stopClock();lastMove=null;renderBoard();$("analysisMessage").textContent="FEN pozitsiyasi yuklandi."}catch(e){$("analysisMessage").textContent="FEN xatosi: "+e.message}});
+$("evaluateBtn").addEventListener("click",()=>{$("positionSummary").textContent=`Material bahosi: ${(evaluate(chess)/100).toFixed(1)}. Bu soddalashtirilgan material hisobi; to‘liq Stockfish tahlili emas.`});
+$("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent=`Ovoz: ${soundOn?"ON":"OFF"}`;$("soundToggle").setAttribute("aria-pressed",String(soundOn))});
+document.querySelectorAll(".lesson-open").forEach(b=>b.addEventListener("click",()=>{const [title,body,tip]=lessonData[Number(b.dataset.lesson)];$("lessonContent").innerHTML=`<p class="eyebrow">AMALIY DARS</p><h2>${title}</h2><p class="muted">${body}</p><div class="divider"></div><h3>Amaliy tavsiya</h3><p class="muted">${tip}</p>`;$("lessonContent").scrollIntoView({behavior:"smooth",block:"nearest"})}));
+$("saveNotesBtn").addEventListener("click",()=>{localStorage.setItem("gabx-chess-notes",$("privateNotes").value);$("notesStatus").textContent="Qaydlar ushbu qurilmada saqlandi."});
+$("privateNotes").value=localStorage.getItem("gabx-chess-notes")||"";
+window.addEventListener("online",()=>{$("connectionStatus").textContent="ONLINE"});window.addEventListener("offline",()=>{$("connectionStatus").textContent="OFFLINE"});
 
-      <article class="module">
-        <h3>Kombinatsiyalar</h3>
-        <p>Murakkab yurishlar.</p>
-        <button data-lesson="combos">Darsni boshlash</button>
-      </article>
+renderBoard();$("whiteClock").textContent="10:00";$("blackClock").textContent="10:00";
 
-      <article class="module">
-        <h3>Endshpil</h3>
-        <p>O‘yin yakunini o‘rganish.</p>
-        <button data-lesson="endgame">Darsni boshlash</button>
-      </article>
-    </div>
-
-    <div id="lessonContent" hidden></div>
-  </section>
-
-  <section id="view-analysis" class="view">
-    <h2>Pozitsiya tahlili</h2>
-
-    <div class="analysis-card">
-      <strong id="evalValue">—</strong>
-      <p id="evalText">Stockfish tahlili kutilmoqda.</p>
-      <button id="analyzeBtn" class="primary-btn">Tahlil qilish</button>
-    </div>
-
-    <div class="analysis-card">
-      <code id="fenOutput"></code>
-      <button id="copyFen" class="secondary-btn">FEN nusxalash</button>
-    </div>
-  </section>
-
-  <section id="view-secret" class="view">
-    <h2>Secret Room</h2>
-    <div class="secret-card">
-      <h3>Shaxsiy mashg‘ulot</h3>
-      <textarea id="fenInput" placeholder="FEN pozitsiyasini kiriting"></textarea>
-      <button id="loadFen" class="primary-btn">Pozitsiyani yuklash</button>
-      <p id="fenMessage"></p>
-    </div>
-  </section>
-
-  <footer>
-    GAB-X GLOBAL CORPORATION
-    <span>CHEES TEACHER</span>
-  </footer>
-
-</main>
-
-<div id="toast" class="toast"></div>
-
-<script type="module" src="app.js"></script>
-
+</script>
 </body>
-</html>
+        </html>
