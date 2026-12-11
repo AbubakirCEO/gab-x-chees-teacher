@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="GAB-X CHEES TEACHER — professional shaxmat ta'lim platformasi">
+
+  <title>GAB-X CHEES TEACHER</title>
+
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <img src="assets/logo.svg" alt="GAB-X">
+    <span>GAB-X <b>CHEES TEACHER</b></span>
+  </a>
+
+  <div class="top-actions">
+    <span id="engineStatus">ENGINE: NOT CONNECTED</span>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">GAB-X GLOBAL CORPORATION</p>
+      <h1>Shaxmatni tushuning.<br><span>Ustalik bilan o‘ynang.</span></h1>
+      <p>O‘yin, sun'iy intellekt, tahlil va akademiya.</p>
+    </div>
+    <div class="hero-mark">G<span>X</span></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="play">O‘yin</button>
+    <button class="tab" data-view="academy">Akademiya</button>
+    <button class="tab" data-view="analysis">Tahlil</button>
+    <button class="tab" data-view="secret">Secret Room</button>
+  </nav>
+
+  <section id="view-play" class="view active">
+    <div class="game-layout">
+
+      <div class="board-panel">
+        <div class="board-head">
+          <h2 id="gameTitle">Yangi o‘yin</h2>
+          <span id="turnLabel">OQ NAVBATI</span>
+        </div>
+
+        <div id="board" class="board"></div>
+
+        <div class="board-foot">
+          <span id="fenLabel">Boshlang‘ich pozitsiya</span>
+          <span id="moveCount">0 yurish</span>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+
+        <div class="panel-block">
+          <h3>O‘yin sozlamalari</h3>
+
+          <label>Rejim
+            <select id="modeSelect">
+              <option value="ai">Stockfish bilan</option>
+              <option value="local">2 kishilik</option>
+              <option value="study">AI namoyishi</option>
+            </select>
+          </label>
+
+          <label>Rang
+            <select id="colorSelect">
+              <option value="w">Oq donalar</option>
+              <option value="b">Qora donalar</option>
+            </select>
+          </label>
+
+          <label>AI darajasi
+            <select id="levelSelect">
+              <option value="5">Boshlang‘ich</option>
+              <option value="10" selected>O‘rta</option>
+              <option value="15">Kuchli</option>
+              <option value="20">Maksimal</option>
+            </select>
+          </label>
+
+          <button id="newGame" class="primary-btn">Yangi o‘yin</button>
+          <button id="undoBtn" class="secondary-btn">Yurishni qaytarish</button>
+        </div>
+
+        <div class="panel-block">
+          <h3>Yurishlar</h3>
+          <div id="moveList">Hali yurish yo‘q.</div>
+        </div>
+
+        <div class="panel-block">
+          <h3>Shaxmat o‘qituvchisi</h3>
+          <p id="coachText">Donani tanlang va yurish katagini bosing.</p>
+          <button id="hintBtn" class="secondary-btn">Eng yaxshi yurish</button>
+        </div>
+
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-academy" class="view">
+    <h2>Shaxmat akademiyasi</h2>
+    <div class="module-grid">
+      <article class="module">
+        <h3>Debyut</h3>
+        <p>O‘yinning boshlanish strategiyalari.</p>
+        <button data-lesson="debut">Darsni boshlash</button>
+      </article>
+
+      <article class="module">
+        <h3>Taktika</h3>
+        <p>Vilka, bog‘lash va hujum.</p>
+        <button data-lesson="tactics">Darsni boshlash</button>
+      </article>
+
+      <article class="module">
+        <h3>Kombinatsiyalar</h3>
+        <p>Murakkab yurishlar.</p>
+        <button data-lesson="combos">Darsni boshlash</button>
+      </article>
+
+      <article class="module">
+        <h3>Endshpil</h3>
+        <p>O‘yin yakunini o‘rganish.</p>
+        <button data-lesson="endgame">Darsni boshlash</button>
+      </article>
+    </div>
+
+    <div id="lessonContent" hidden></div>
+  </section>
+
+  <section id="view-analysis" class="view">
+    <h2>Pozitsiya tahlili</h2>
+
+    <div class="analysis-card">
+      <strong id="evalValue">—</strong>
+      <p id="evalText">Stockfish tahlili kutilmoqda.</p>
+      <button id="analyzeBtn" class="primary-btn">Tahlil qilish</button>
+    </div>
+
+    <div class="analysis-card">
+      <code id="fenOutput"></code>
+      <button id="copyFen" class="secondary-btn">FEN nusxalash</button>
+    </div>
+  </section>
+
+  <section id="view-secret" class="view">
+    <h2>Secret Room</h2>
+    <div class="secret-card">
+      <h3>Shaxsiy mashg‘ulot</h3>
+      <textarea id="fenInput" placeholder="FEN pozitsiyasini kiriting"></textarea>
+      <button id="loadFen" class="primary-btn">Pozitsiyani yuklash</button>
+      <p id="fenMessage"></p>
+    </div>
+  </section>
+
+  <footer>
+    GAB-X GLOBAL CORPORATION
+    <span>CHEES TEACHER</span>
+  </footer>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
