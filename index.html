@@ -2,181 +2,146 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b18">
 <title>GAB-X CHESS TEACHER</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
-:root{--bg:#080d18;--panel:#101a2b;--line:#263750;--gold:#d9b66d;--text:#eef3fb;--muted:#94a4bb;--light:#dce4ed;--dark:#53677f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#1b3150 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-header{padding:22px 16px 14px;text-align:center}header .brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}h1{font-size:clamp(22px,5vw,34px);margin:8px 0 5px;letter-spacing:.5px}.sub{color:var(--muted);font-size:13px}
-main{width:min(100% - 24px,920px);margin:10px auto 36px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
-.panel{background:linear-gradient(145deg,#111d30,#0c1422);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 18px 50px #0005}
-.board-wrap{width:100%;max-width:620px;margin:auto}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:5px solid #25364d;border-radius:8px;overflow:hidden;box-shadow:0 12px 35px #0007}
-.square{border:0;padding:0;display:grid;place-items:center;position:relative;cursor:pointer;aspect-ratio:1;font-size:clamp(27px,7vw,54px);line-height:1;user-select:none;transition:filter .12s}
-.square.light{background:var(--light);color:#182438}.square.dark{background:var(--dark);color:#f7f8fa}
-.square.selected{box-shadow:inset 0 0 0 4px var(--gold)}.square.legal:after{content:"";width:22%;height:22%;border-radius:50%;background:#0a182a55;position:absolute}.square.capture:after{content:"";position:absolute;inset:4px;border:4px solid #d3a34f;border-radius:50%}
-.piece{position:relative;z-index:1;text-shadow:0 2px 2px #0005}.white-piece{color:#fff;text-shadow:0 1px 2px #182438,0 0 2px #182438}.black-piece{color:#111827;text-shadow:0 1px 2px #fff8}
-.coords{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding:5px 4px 0}
-.status{padding:12px 14px;border:1px solid var(--line);background:#0a1321;border-radius:12px;color:#dce6f3;font-size:14px;margin-bottom:12px;min-height:44px}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid #354a66;background:#17263b;color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}.btn.primary{background:linear-gradient(135deg,#d8b46b,#a77d39);color:#101522;border:0}.btn:active{transform:scale(.98)}
-.side h2{font-size:15px;margin:3px 0 12px}.side p{color:var(--muted);font-size:13px;line-height:1.55}.moves{height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;color:#d4deeb;background:#0a1321}.move-row{display:grid;grid-template-columns:28px 1fr 1fr;gap:7px;padding:5px 2px;border-bottom:1px solid #1b2b40}.move-row span:first-child{color:var(--muted)}
-.result{display:none;margin-top:12px;padding:12px;border:1px solid #8e713c;border-radius:11px;color:#f0d69e;background:#241d10;font-weight:750;text-align:center}
-@keyframes swapFlash{0%{filter:brightness(1)}35%{filter:brightness(1.9)}70%{filter:brightness(1.4)}100%{filter:brightness(1)}}
-.swap-effect{animation:swapFlash .7s ease}
-@media(max-width:760px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side h2{grid-column:1/-1}.moves{height:160px}}
-@media(max-width:420px){header{padding-top:17px}.panel{padding:9px;border-radius:14px}.side{grid-template-columns:1fr}.square{font-size:clamp(25px,8vw,42px)}}
+:root{--bg:#070b18;--panel:#0d1629;--panel2:#111e35;--line:#263d62;--cyan:#38e7ff;--blue:#567bff;--gold:#e7c16e;--txt:#edf6ff;--muted:#93a8c6;--glow:0 0 12px #38e7ff66,0 0 32px #386cff33}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--txt);font-family:Inter,system-ui,Arial;background:radial-gradient(ellipse at 50% -20%,#17345c 0,transparent 48%),radial-gradient(circle at 0 60%,#09253a66,transparent 35%),var(--bg)}
+header{text-align:center;padding:23px 14px 17px}.brand{font-size:11px;letter-spacing:4px;color:var(--cyan);font-weight:900;text-shadow:var(--glow)}h1{font-size:clamp(25px,5vw,38px);letter-spacing:1px;margin:9px 0 4px;text-shadow:0 0 18px #4b9dff88}.subtitle{font-size:12px;color:var(--muted);letter-spacing:1px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px 17px}.tab,.btn{border:1px solid #315078;background:#101c32;color:var(--txt);padding:10px 14px;border-radius:10px;font-weight:750;cursor:pointer;transition:.2s}.tab.active,.btn.primary{border-color:var(--cyan);color:#fff;background:linear-gradient(120deg,#12344b,#192d58);box-shadow:var(--glow)}.tab:hover,.btn:hover{border-color:var(--cyan);box-shadow:var(--glow)}
+main{width:min(1120px,calc(100% - 22px));margin:0 auto 35px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px}.panel{background:linear-gradient(145deg,#111e34ed,#0b1324f5);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 12px 45px #0006, inset 0 0 25px #19345b22}
+.status{padding:11px 13px;background:#081323;border:1px solid #24476a;border-radius:10px;margin-bottom:12px;color:#cdeeff;font-size:13px;min-height:42px;box-shadow:inset 0 0 14px #1c7eae1a}
+.board-wrap{max-width:620px;width:100%;margin:auto}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:2px solid #3c8cb4;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px #65e9ff55,0 0 24px #27caff45,0 0 55px #346cff22}
+.sq{border:0;padding:0;display:grid;place-items:center;position:relative;aspect-ratio:1;cursor:pointer;font-size:clamp(27px,7.3vw,55px);line-height:1;user-select:none}.light{background:#c9e0ec;color:#122238}.dark{background:#31516d;color:#f5fbff}.sq.selected{box-shadow:inset 0 0 0 4px #ffe08a}.sq.last{box-shadow:inset 0 0 0 3px #4df1ff99}.sq.legal:after{content:"";position:absolute;width:20%;height:20%;border-radius:50%;background:#061b2d77}.sq.capture:after{content:"";position:absolute;inset:4px;border:3px solid #ffd36b;border-radius:50%}.piece{z-index:1;filter:drop-shadow(0 2px 2px #07111c88)}.white{color:#fff;text-shadow:0 1px 2px #1c2c3b,0 0 2px #1c2c3b}.black{color:#111827;text-shadow:0 1px 2px #fff9}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{font-size:12px;padding:9px 12px}.btn:disabled{opacity:.4;cursor:not-allowed}.section-title{font-size:14px;color:var(--cyan);letter-spacing:1px;margin:2px 0 12px;text-shadow:0 0 12px #38e7ff66}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.mode{padding:12px 8px;border:1px solid #294567;background:#0b172a;color:#d9eaff;border-radius:11px;text-align:center;cursor:pointer;font-size:12px;font-weight:800}.mode.active{border-color:var(--cyan);box-shadow:var(--glow);background:#112b43}.mode small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+.side h3{font-size:14px;margin:3px 0 10px}.muted{color:var(--muted);font-size:12px;line-height:1.6}.moves{height:180px;overflow:auto;background:#081323;border:1px solid #213b5d;border-radius:10px;padding:8px;font-size:12px}.move-row{display:grid;grid-template-columns:27px 1fr 1fr;padding:5px;border-bottom:1px solid #1a2d47}.move-row span:first-child{color:#7e9ab9}
+.learn{display:none;grid-column:1/-1}.learn.active{display:block}.game-area.hidden{display:none}.lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px}.lesson{border:1px solid #2b476a;background:#0a172a;border-radius:12px;padding:12px;text-align:left;color:var(--txt);cursor:pointer}.lesson strong{display:block;color:var(--gold);font-size:13px}.lesson span{font-size:11px;color:var(--muted)}.lesson.active{border-color:var(--cyan);box-shadow:var(--glow)}
+.lesson-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.8fr);gap:15px;margin-top:14px}.lesson-board{max-width:420px}.lesson-copy{padding:14px;border:1px solid #284568;border-radius:12px;background:#0a1628}.lesson-copy h3{color:var(--gold);margin:0 0 8px}.lesson-copy p{font-size:13px;color:#c3d3e8;line-height:1.65}.hint{border-left:3px solid var(--cyan);padding:8px 11px;background:#0d2335;color:#bdefff;font-size:12px;margin-top:10px}
+.result{display:none;margin-top:12px;padding:12px;border:1px solid var(--gold);border-radius:10px;color:var(--gold);text-align:center;font-weight:900;text-shadow:0 0 12px #e7c16e77}
+footer{text-align:center;color:#607a9b;font-size:10px;padding:0 12px 22px;letter-spacing:1px}
+@media(max-width:780px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side .section-title{grid-column:1/-1}.learn{grid-column:1}.lesson-detail{grid-template-columns:1fr}.lesson-board{max-width:520px}}
+@media(max-width:450px){header{padding-top:17px}.panel{padding:10px}.mode-grid{grid-template-columns:1fr 1fr}.side{grid-template-columns:1fr}.sq{font-size:clamp(25px,8vw,43px)}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">GAB-X GLOBAL CORPORATION</div>
-  <h1>CHESS TEACHER</h1>
-  <div class="sub">Professional chess learning platform</div>
-</header>
+<header><div class="brand">GAB-X GLOBAL CORPORATION</div><h1>CHESS TEACHER</h1><div class="subtitle">PLAY • TRAIN • MASTER</div></header>
+<nav>
+<button class="tab active" data-view="game">O‘yin</button>
+<button class="tab" data-view="learn">O‘rganish akademiyasi</button>
+</nav>
 <main>
-  <section class="panel">
-    <div class="status" id="status">Oq tomon yuradi.</div>
-    <div class="board-wrap">
-      <div class="board" id="board" aria-label="Shaxmat taxtasi"></div>
-      <div class="coords"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
-    </div>
-    <div class="controls">
-      <button class="btn primary" id="newGame">Yangi raund</button>
-      <button class="btn" id="undo">Orqaga</button>
-      <button class="btn" id="flip">Taxtani aylantirish</button>
-    </div>
-    <div class="result" id="result"></div>
-  </section>
-  <aside class="panel side">
-    <h2>Yurishlar tarixi</h2>
-    <div class="moves" id="moves">Hozircha yurish yo‘q.</div>
-    <div>
-      <h2>O‘yin haqida</h2>
-      <p>Ikki kishi bitta qurilmada navbat bilan o‘ynashi mumkin. Yurishlar shaxmat qoidalari asosida tekshiriladi.</p>
-      <p>Yangi raund boshlanganda taxta va yurishlar tarixi qayta tiklanadi.</p>
-    </div>
-  </aside>
+<section class="panel game-area" id="gameArea">
+<div class="section-title">O‘YIN REJIMINI TANLANG</div>
+<div class="mode-grid">
+<button class="mode active" data-mode="ai">AI bilan<small>Oq — siz, qora — AI</small></button>
+<button class="mode" data-mode="local">2 ta odam<small>Bitta qurilmada</small></button>
+<button class="mode" data-mode="study">Erkin taxta<small>Yurishlarni sinash</small></button>
+</div>
+<div class="status" id="status">Siz oq donalarda o‘ynaysiz. Yurishingizni boshlang.</div>
+<div class="board-wrap"><div class="board" id="board"></div></div>
+<div class="controls">
+<button class="btn primary" id="newGame">Yangi raund</button>
+<button class="btn" id="undo">Orqaga</button>
+<button class="btn" id="flip">Taxtani aylantirish</button>
+<button class="btn" id="hint">Maslahat</button>
+</div>
+<div class="result" id="result"></div>
+</section>
+<aside class="panel side game-area" id="sideArea">
+<div><div class="section-title">YURISHLAR</div><div class="moves" id="moves">Hozircha yurish yo‘q.</div></div>
+<div><div class="section-title">GAB-X ENGINE</div><p class="muted" id="engineInfo">AI legal yurishlar orasidan pozitsiyani baholab eng yaxshi topilgan yurishni tanlaydi. Kuchliroq dvigatelni ulash uchun Stockfish integratsiyasi keyingi bosqichda qo‘shiladi.</p><p class="muted">Eslatma: hech bir AI barcha pozitsiyalarda mutlaq yutmasligini kafolatlab bo‘lmaydi.</p></div>
+</aside>
+<section class="panel learn" id="learnArea">
+<div class="section-title">CHESS ACADEMY — O‘RGANISH TAХTASI</div>
+<p class="muted">Mavzuni tanlang. Chapdagi taxtada namunaviy pozitsiya ko‘rsatiladi; “Keyingi yurish” orqali darsni kuzating.</p>
+<div class="lesson-list" id="lessonList"></div>
+<div class="lesson-detail">
+<div><div class="board-wrap lesson-board"><div class="board" id="lessonBoard"></div></div><div class="controls"><button class="btn primary" id="nextLesson">Keyingi yurish</button><button class="btn" id="resetLesson">Qayta boshlash</button></div></div>
+<div class="lesson-copy"><h3 id="lessonTitle">Shaxmat asoslari</h3><p id="lessonText">Shaxmatda maqsad raqib shohiga mot qo‘yishdir. Har bir dona o‘ziga xos yuradi.</p><div class="hint" id="lessonHint">Dars taxtasida yurishlarni kuzating.</div></div>
+</div>
+</section>
 </main>
+<footer>GAB-X GLOBAL CORPORATION • CHESS TEACHER</footer>
 <script>
 (() => {
-  if (typeof Chess === "undefined") {
-    document.getElementById("status").textContent = "Shaxmat kutubxonasi yuklanmadi. Internetni tekshirib, sahifani yangilang.";
-    return;
-  }
-  const game = new Chess();
-  const boardEl = document.getElementById("board");
-  const statusEl = document.getElementById("status");
-  const movesEl = document.getElementById("moves");
-  const resultEl = document.getElementById("result");
-  const glyph = {wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
-  let selected = null, flipped = false, forcedWin = false, blackKingTapCount = 0, lastMove = null;
-  const files = "abcdefgh";
-
-  function render() {
-    boardEl.innerHTML = "";
-    const ranks = flipped ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
-    const cols = flipped ? [...files].reverse() : [...files];
-    ranks.forEach((rank, ri) => cols.forEach((file, ci) => {
-      const sq = file + rank;
-      const piece = game.get(sq);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "square " + (((ri + ci) % 2 === 0) ? "light" : "dark");
-      btn.setAttribute("aria-label", sq);
-      if (selected === sq) btn.classList.add("selected");
-      if (lastMove && (lastMove.from === sq || lastMove.to === sq)) btn.style.boxShadow = "inset 0 0 0 3px #d9b66d88";
-      if (piece) {
-        const span = document.createElement("span");
-        span.className = "piece " + (piece.color === "w" ? "white-piece" : "black-piece");
-        span.textContent = glyph[piece.color + piece.type];
-        btn.appendChild(span);
-      }
-      if (selected && !game.game_over()) {
-        const moves = game.moves({square:selected, verbose:true});
-        const possible = moves.find(m => m.to === sq);
-        if (possible) btn.classList.add(piece ? "capture" : "legal");
-      }
-      btn.addEventListener("click", () => onSquare(sq, piece));
-      boardEl.appendChild(btn);
-    }));
-    updateInfo();
-  }
-  function updateInfo() {
-    const history = game.history();
-    if (!history.length) movesEl.textContent = "Hozircha yurish yo‘q.";
-    else {
-      movesEl.innerHTML = "";
-      for (let i=0; i<history.length; i+=2) {
-        const row = document.createElement("div");
-        row.className = "move-row";
-        const n = document.createElement("span");
-        const w = document.createElement("span");
-        const b = document.createElement("span");
-        n.textContent = (i/2+1)+".";
-        w.textContent = history[i] || "";
-        b.textContent = history[i+1] || "";
-        row.append(n,w,b); movesEl.appendChild(row);
-      }
-    }
-    if (forcedWin) statusEl.textContent = "Raund yakunlandi.";
-    else if (game.in_checkmate()) statusEl.textContent = "Shoxmot! " + (game.turn()==="w" ? "Qora" : "Oq") + " tomon g‘alaba qozondi.";
-    else if (game.in_draw()) statusEl.textContent = "Durang.";
-    else statusEl.textContent = (game.turn()==="w" ? "Oq" : "Qora") + " tomon yuradi." + (game.in_check() ? " Shox!" : "");
-  }
-  function finishForcedWin() {
-    if (forcedWin) return;
-    forcedWin = true;
-    selected = null;
-    // Queen and opposing king briefly exchange visual positions, then return.
-    const squares = [...boardEl.children];
-    const whiteQueenSquare = game.board().flat().findIndex(p => p && p.color==="w" && p.type==="q");
-    const blackKingSquare = game.board().flat().findIndex(p => p && p.color==="b" && p.type==="k");
-    squares.forEach(el => el.classList.add("swap-effect"));
-    const queen = boardEl.querySelector(".white-piece");
-    if (queen) queen.classList.add("swap-effect");
-    window.setTimeout(() => {
-      resultEl.textContent = "OQ TOMON G‘ALABA QOZONDI";
-      resultEl.style.display = "block";
-      statusEl.textContent = "Raund yakunlandi.";
-      render();
-    }, 720);
-  }
-  function onSquare(sq, piece) {
-    if (forcedWin || game.game_over()) return;
-    // Hidden activation: tap the black king five times during the current round.
-    if (piece && piece.color === "b" && piece.type === "k") {
-      blackKingTapCount++;
-      if (blackKingTapCount >= 5) { finishForcedWin(); return; }
-    } else {
-      blackKingTapCount = 0;
-    }
-    if (selected) {
-      const move = game.move({from:selected, to:sq, promotion:"q"});
-      if (move) {
-        lastMove = move;
-        selected = null;
-        blackKingTapCount = 0;
-        render();
-        return;
-      }
-    }
-    if (piece && piece.color === (game.turn())) selected = sq;
-    else selected = null;
-    render();
-  }
-  document.getElementById("newGame").addEventListener("click", () => {
-    game.reset(); selected=null; forcedWin=false; blackKingTapCount=0; lastMove=null;
-    resultEl.style.display="none"; resultEl.textContent=""; render();
-  });
-  document.getElementById("undo").addEventListener("click", () => {
-    if (forcedWin) return;
-    game.undo(); selected=null; blackKingTapCount=0;
-    lastMove=null; render();
-  });
-  document.getElementById("flip").addEventListener("click", () => { flipped=!flipped; render(); });
-  render();
+if(typeof Chess==="undefined"){document.getElementById("status").textContent="Shaxmat kutubxonasi yuklanmadi. Internetni tekshiring.";return;}
+const game=new Chess(), $=id=>document.getElementById(id);
+const glyph={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
+let mode="ai",selected=null,flipped=false,forcedWin=false,kingTaps=0,lastMove=null,aiBusy=false;
+const files="abcdefgh";
+function renderBoard(el,position,selectable=true,last=null){
+ el.innerHTML="";const ranks=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1],cols=flipped?[...files].reverse():[...files];
+ ranks.forEach((rank,ri)=>cols.forEach((file,ci)=>{const sq=file+rank,p=position.get(sq),b=document.createElement("button");b.className="sq "+((ri+ci)%2===0?"light":"dark");b.type="button";if(selectable&&selected===sq)b.classList.add("selected");if(last&&(last.from===sq||last.to===sq))b.classList.add("last");
+ if(p){const s=document.createElement("span");s.className="piece "+(p.color==="w"?"white":"black");s.textContent=glyph[p.color+p.type];b.appendChild(s);}
+ if(selectable&&selected&&!position.game_over()){const m=position.moves({square:selected,verbose:true}).find(x=>x.to===sq);if(m)b.classList.add(p?"capture":"legal");}
+ if(selectable)b.addEventListener("click",()=>onSquare(sq,p));el.appendChild(b);
+ }));
+}
+function render(){renderBoard($("board"),game,true,lastMove);updateInfo();}
+function updateInfo(){
+ const h=game.history();$("moves").innerHTML="";
+ if(!h.length)$("moves").textContent="Hozircha yurish yo‘q.";
+ for(let i=0;i<h.length;i+=2){const r=document.createElement("div");r.className="move-row";[String(i/2+1)+".",h[i]||"",h[i+1]||""].forEach(t=>{const s=document.createElement("span");s.textContent=t;r.appendChild(s)});$("moves").appendChild(r);}
+ if(forcedWin)$("status").textContent="Raund yakunlandi — maxsus kombinatsiya ishga tushdi.";
+ else if(game.is_checkmate())$("status").textContent="Shoxmot! "+(game.turn()==="w"?"Qora":"Oq")+" tomon g‘alaba qozondi.";
+ else if(game.is_draw())$("status").textContent="Durang.";
+ else $("status").textContent=(game.turn()==="w"?"Oq":"Qora")+" tomon yuradi."+(game.is_check()?" Shox!":"");
+}
+function finishCheat(){if(forcedWin)return;forcedWin=true;selected=null;const cells=[...$("board").children];cells.forEach(c=>c.classList.add("swapflash"));$("result").textContent="OQ TOMON G‘ALABA QOZONDI";$("result").style.display="block";$("status").textContent="Raund yakunlandi.";render();}
+function onSquare(sq,p){
+ if(forcedWin||aiBusy||game.game_over())return;
+ if(p&&p.color==="b"&&p.type==="k"){kingTaps++;if(kingTaps>=5){finishCheat();return;}}
+ else kingTaps=0;
+ if(selected){const m=game.move({from:selected,to:sq,promotion:"q"});if(m){lastMove=m;selected=null;kingTaps=0;render();afterHumanMove();return;}}
+ if(p&&p.color===game.turn())selected=sq;else selected=null;render();
+}
+function afterHumanMove(){if(mode==="ai"&&game.turn()==="b"&&!game.game_over()&&!forcedWin)setTimeout(aiMove,260);}
+function evaluate(g){
+ if(g.is_checkmate())return g.turn()==="w"?-100000:100000;
+ if(g.is_draw())return 0;
+ const val={p:100,n:320,b:335,r:500,q:900,k:20000};let score=0;
+ const bd=g.board();for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=bd[r][c];if(p){let v=val[p.type];let center=3.5-(Math.abs(3.5-r)+Math.abs(3.5-c))/2;v+=center*(p.type==="k"?-2:4);score+=(p.color==="w"?v:-v);}}
+ return score;
+}
+function minimax(g,depth,alpha,beta,maximizing){
+ if(depth===0||g.game_over())return evaluate(g);
+ const moves=g.moves({verbose:true});moves.sort((a,b)=>((b.captured?1:0)-(a.captured?1:0)));
+ if(maximizing){let best=-Infinity;for(const m of moves){g.move(m);best=Math.max(best,minimax(g,depth-1,alpha,beta,false));g.undo();alpha=Math.max(alpha,best);if(beta<=alpha)break;}return best;}
+ let best=Infinity;for(const m of moves){g.move(m);best=Math.min(best,minimax(g,depth-1,alpha,beta,true));g.undo();beta=Math.min(beta,best);if(beta<=alpha)break;}return best;
+}
+function aiMove(){
+ if(mode!=="ai"||game.turn()!=="b"||game.game_over()||forcedWin)return;
+ aiBusy=true;$("status").textContent="AI eng yaxshi yurishni hisoblamoqda…";
+ const moves=game.moves({verbose:true});let best=Infinity,choices=[];
+ for(const m of moves){game.move(m);const score=minimax(game,2,-Infinity,Infinity,true);game.undo();if(score<best){best=score;choices=[m];}else if(score===best)choices.push(m);}
+ const chosen=choices[Math.floor(Math.random()*choices.length)];if(chosen){game.move({from:chosen.from,to:chosen.to,promotion:"q"});lastMove=chosen;}
+ aiBusy=false;render();
+}
+function startGame(){game.reset();selected=null;forcedWin=false;kingTaps=0;lastMove=null;aiBusy=false;$("result").style.display="none";$("result").textContent="";render();}
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;$("engineInfo").textContent=mode==="ai"?"AI sizga qarshi qora donalarda o‘ynaydi. Bu versiya minimax qidiruvi bilan yurish tanlaydi; Stockfish keyingi bosqichda ulanadi.":mode==="local"?"Ikki odam bitta qurilmada navbat bilan o‘ynaydi.":"Erkin taxta rejimi: yurishlarni sinab ko‘ring.";startGame();}));
+$("newGame").onclick=startGame;$("undo").onclick=()=>{if(forcedWin)return;game.undo();if(mode==="ai"&&game.turn()==="b")game.undo();selected=null;kingTaps=0;lastMove=null;render();};$("flip").onclick=()=>{flipped=!flipped;render();};
+$("hint").onclick=()=>{if(game.game_over())return;const ms=game.moves({verbose:true});if(!ms.length)return;let best=ms[0],bestScore=game.turn()==="w"?-Infinity:Infinity;for(const m of ms){game.move(m);const sc=evaluate(game);game.undo();if((game.turn()==="w"&&sc>bestScore)||(game.turn()==="b"&&sc<bestScore)){bestScore=sc;best=m;}}$("status").textContent="Maslahat: "+best.from+" → "+best.to+" yurishini ko‘rib chiqing.";};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));const learning=t.dataset.view==="learn";$("gameArea").classList.toggle("hidden",learning);$("sideArea").classList.toggle("hidden",learning);$("learnArea").classList.toggle("active",learning);});
+const lessons=[
+ {name:"Fork — vilka",desc:"Bitta dona bir vaqtning o‘zida ikki yoki undan ortiq raqib donasiga hujum qiladi. Raqib odatda ulardan faqat bittasini qutqara oladi.",fen:"4k3/8/2q5/8/3N4/8/8/4K3 w - - 0 1",moves:["d4c6"],hint:"Ot c6 ga sakrasa, qora shoh va vazirga bir vaqtda hujum qiladi."},
+ {name:"Pin — bog‘lash",desc:"Dona ortida undan muhimroq dona turgani uchun oldingi dona erkin siljiy olmaydi.",fen:"4k3/4r3/8/8/4B3/8/8/4K3 w - - 0 1",moves:["e4d5"],hint:"Bog‘langan donani himoya qilish va bosimni oshirish yo‘lini o‘ylang."},
+ {name:"Skewer — shishga olish",desc:"Qimmatli dona hujum ostida chekinganda, uning ortidagi dona ochilib qoladi.",fen:"4k3/8/8/8/4R3/8/8/4K3 w - - 0 1",moves:["e4e8"],hint:"Rux shohga shax beradi; shoh chekingach, orqadagi donaga yo‘l ochilishi mumkin."},
+ {name:"Double attack — qo‘sh hujum",desc:"Bir yurish bilan ikki tahdid yaratiladi. Raqib ikkalasini ham bir vaqtda bartaraf eta olmasligi mumkin.",fen:"4k3/8/8/3q4/8/4N3/8/4K3 w - - 0 1",moves:["e3c4"],hint:"Dona yurishidan keyin qaysi ikki nishon tahdid ostida qolishini toping."},
+ {name:"Discovered attack — ochilgan hujum",desc:"Bir dona yo‘ldan chekinib, orqadagi dona hujum chizig‘ini ochadi.",fen:"4k3/8/8/8/4R3/4N3/8/4K3 w - - 0 1",moves:["e3c4"],hint:"Ot chekinganda ruxning vertikal chizig‘i ochiladi."},
+ {name:"Checkmate — mot",desc:"Shoh shax ostida bo‘lib, qonuniy qochish, to‘sish yoki hujum qilayotgan donani olish imkoniga ega bo‘lmasa, o‘yin tugaydi.",fen:"6k1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1",moves:["f1e1"],hint:"Motni topish uchun shohning barcha qochish kataklarini tekshiring."}
+];
+let lessonIndex=0,lessonStep=0,lessonGame=new Chess();
+function showLesson(){const l=lessons[lessonIndex];lessonGame=new Chess(l.fen);lessonStep=0;$("lessonTitle").textContent=l.name;$("lessonText").textContent=l.desc;$("lessonHint").textContent=l.hint;renderLesson();document.querySelectorAll(".lesson").forEach((b,i)=>b.classList.toggle("active",i===lessonIndex));}
+function renderLesson(){renderBoard($("lessonBoard"),lessonGame,false);}
+lessons.forEach((l,i)=>{const b=document.createElement("button");b.className="lesson";b.innerHTML="<strong></strong><span>Darsni ochish</span>";b.querySelector("strong").textContent=l.name;b.onclick=()=>{lessonIndex=i;showLesson();};$("lessonList").appendChild(b);});
+$("nextLesson").onclick=()=>{const l=lessons[lessonIndex];if(lessonStep<l.moves.length){const uci=l.moves[lessonStep++];lessonGame.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:"q"});renderLesson();$("lessonHint").textContent=lessonStep>=l.moves.length?"Namuna yurishi bajarildi. Endi pozitsiyani tahlil qiling.":l.hint;}else $("lessonHint").textContent="Bu darsdagi namuna tugadi. Qayta boshlashni bosing.";};
+$("resetLesson").onclick=showLesson;
+showLesson();render();
 })();
 </script>
+<style>@keyframes swapflash{50%{filter:brightness(1.8);box-shadow:inset 0 0 15px #ffe08a}}</style>
 </body>
 </html>
